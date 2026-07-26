@@ -1,0 +1,33 @@
+VPSNEW64 — FINAL ZIP VERIFICATION
+Date: 2026-07-23 (Asia/Jakarta)
+
+SCOPE
+- AutoGoPay QRIS first status check: 1 second after invoice creation
+- Recurring active invoice polling: 1 second under normal conditions
+- Signed webhook remains the primary/fastest path
+- Recovery sweep after restart/cold start
+- Same-invoice in-process request de-duplication
+- HTTP 429/network backoff
+- Atomic waiting_payment -> processing payment claim retained
+- Immediate buyer-facing "PEMBAYARAN TERDETEKSI" message before provisioning queue
+
+TESTS PASSED
+1. npm run test:revision64
+   - Revision 64 one-second scheduling: PASS
+   - Revision 63 automatic QRIS provisioning: PASS
+   - Revision 63 atomic payment claim/idempotency: PASS
+   - Revision 62 signed AutoGoPay webhook: PASS
+
+2. JavaScript syntax validation
+   - node -c over src/, scripts/, and tests/
+   - 194 JavaScript files: PASS
+
+LIMITATION OF THIS BUILD ENVIRONMENT
+- npm run lint and Render preflight require dependencies from node_modules.
+- The uploaded ZIP does not include node_modules, and dependency installation did not complete in this sandbox.
+- No lint/preflight failure in source code was observed; those two package-dependent checks must run normally during deployment after npm ci.
+
+IMPORTANT RUNTIME NOTE
+- AUTOGOPAY_POLL_MS has a hard minimum of 1000 ms.
+- Actual user-visible confirmation can still be affected by gateway settlement time,
+  webhook/API latency, Render cold starts, network errors, and provider rate limits.

@@ -1,0 +1,17 @@
+Hotfix 2 verification
+=====================
+Root cause reproduction: PASS (old launcher parses as exit=2 due to `& ;`)
+New outer POSIX shell parse: PASS
+New decoded Bash launcher parse: PASS
+Special-character password exact forwarding: PASS
+Windows image name exact forwarding: PASS
+ISO URL exact forwarding: PASS
+RDP port exact forwarding: PASS
+All-OS RDP suite: 9/9 PASS
+Final login-proof suite: 6/6 PASS
+Windows ISO speed/integrity suite: 4/4 PASS
+All legacy RDP regression suites: PASS
+ESLint: PASS
+JavaScript syntax: PASS
+Render Web Service smoke test: PASS
+Production dependency audit: 0 vulnerabilities

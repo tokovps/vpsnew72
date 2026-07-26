@@ -1,0 +1,14 @@
+RDP TLS ECONNRESET HOTFIX TEST RESULT
+
+PASS - JavaScript syntax checks for modified source files
+PASS - RDP_NEG_FAILURE is still rejected
+PASS - TLS ECONNRESET fallback is blocked without Windows-local TLS proof
+PASS - TLS ECONNRESET fallback is accepted only with Windows-local TLS proof
+PASS - Windows finalizer contains local X.224/TLS verifier
+PASS - Windows finalizer contains RDP certificate binding repair
+PASS - Ready proof requires rdpTlsLocalReady=true
+PASS - Existing stable/reset/timeout readiness regression tests
+PASS - package.json deploy commands remain npm install + npm start
+
+Sandbox limitation:
+The dependency registry stalled while running a fresh npm ci, so a complete fresh dependency-install test could not be completed in this sandbox. The ZIP does not include node_modules; Render will install from package-lock.json with npm install.

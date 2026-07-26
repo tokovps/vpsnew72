@@ -1,0 +1,33 @@
+REVISION 73 TEST RESULTS
+========================
+
+Scope:
+- VPS Suspend & Garansi: only Garansi Aktif menu.
+- RDP Suspend & Garansi: only Garansi Aktif menu.
+- Garansi Aktif only lists suspended resources with active warranty and remaining entitlement.
+- Active warranty list connected to Claim Admin quota usage.
+- Finite quota: 1x / 2x automatically decremented after successful claim delivery.
+- Unlimited quota remains until warranty expiration.
+- Free-form admin replacement message, maximum 3500 characters.
+- Failed Telegram delivery does not consume quota and remains resendable.
+- Legacy four-line credential input remains optionally recognized for metadata compatibility.
+- Expired or exhausted warranty entries are hidden.
+- Legacy manual warranty callbacks are non-mutating and redirect safely.
+
+Executed checks:
+- JavaScript syntax checks for all changed handlers/services/models/policy/tests.
+- Revision 60 claim policy and claim workflow regression tests.
+- Suspended warranty menu static tests.
+- Suspended warranty runtime filtering tests.
+- Revision 68 queue/terms/live RDP progress regression test.
+- Revision 69 realtime queue ETA regression test.
+- Revision 70/71 RDP management regression tests.
+- Revision 72 terms flow regression test.
+- Revision 73 quota/free-text behavior tests.
+
+Result: PASS
+
+Not executed:
+- Live Telegram delivery.
+- Production MongoDB/provider integration.
+- Production warranty claim submission with real users.

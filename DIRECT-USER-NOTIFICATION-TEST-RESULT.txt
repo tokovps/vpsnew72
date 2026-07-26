@@ -1,0 +1,30 @@
+BASELINE: vpsnew33-main.zip
+REVISION SCOPE: channel-target notifications -> direct bot-user notifications
+
+PASS  npm install production dependencies
+PASS  ESLint: 0 errors, 0 warnings
+PASS  direct-user delivery test
+PASS  blocked-user failure isolation
+PASS  stock direct notification test
+PASS  promo direct notification test
+PASS  receipt route static/runtime contract
+PASS  no channel-target sendMessage remains in notification services
+PASS  requiredChannels join gate remains present
+PASS  post-stok direct-user tests
+PASS  promo consistency tests
+PASS  Render preflight and Web Service smoke test
+PASS  All-OS RDP tests: 9/9
+PASS  Final RDP login-proof tests: 6/6
+PASS  Windows ISO speed/integrity tests: 4/4
+PASS  all additional project regression tests
+PASS  npm audit --omit=dev: 0 vulnerabilities
+
+BYTE-IDENTICAL TO BASELINE:
+PASS  src/provision/
+PASS  src/providers/
+PASS  src/payments/
+PASS  src/queues/
+PASS  src/models/Order.js
+PASS  src/services/paymentProcessor.js
+PASS  src/handlers/orderHandler.js
+PASS  src/handlers/userHandler.js

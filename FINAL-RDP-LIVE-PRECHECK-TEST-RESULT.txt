@@ -1,0 +1,21 @@
+RDP LIVE PRE-CHECK REVISION - TEST RESULT
+Date: 2026-07-23
+
+PASS
+- Real provider/token progress events
+- Region/size capacity progress events
+- Parallel per-OS start/result progress events
+- Shared in-flight check broadcasts progress to multiple user panels
+- Live spinner and throttled edit-in-place controller
+- Session token prevents stale result overwrites after cancel/change region
+- Indonesian and English caption localization
+- Indonesian and English Telegram photo captions stay within 1024-byte safety limit
+- Existing RDP all-OS precheck tests
+- VPSNEW56 language, broadcast, and Linux-RDP removal regression suite
+- JavaScript syntax check across src, scripts, and tests
+- Relative import audit across src and scripts
+
+NOT RUN IN THIS SANDBOX
+- Full npm run test:rdp-final requires installed production dependencies.
+  The run stopped before tests because mongoose is not installed in this sandbox.
+  No application assertion failed before that dependency error.

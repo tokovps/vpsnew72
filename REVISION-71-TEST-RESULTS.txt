@@ -1,0 +1,23 @@
+REVISION 71 — RDP PROVISIONING REALTIME ACTIVE ONLY
+Date: 2026-07-25
+
+CHANGES
+- Provisioning Realtime only queries category=rdp and status=rdp_processing.
+- QUEUED, COMPLETED, FAILED, success, failed, empty/legacy status are excluded.
+- Worker heartbeat must be present and no older than 5 minutes.
+- Old detail buttons redirect to the clean active list when the job is no longer active.
+- RDP queue remains separate and supports both current rdp_processing and legacy processing records.
+- MongoDB history is not deleted; stale/failed/completed records are only hidden from the realtime screen.
+
+TESTS PASSED
+- node --check src/handlers/rdpProvisioningAdminHandler.js
+- node --check tests/revision71-active-rdp-provisioning-only.test.js
+- npm run test:revision71
+  - Revision 71 active-only filter test
+  - Revision 70 separated VPS/RDP admin regression
+  - Revision 69 realtime queue ETA regression
+- Revision 68 queue/terms/live progress regression
+- Revision 65 paid provider queue regression
+
+LIMITATION
+- No production MongoDB/provider token was available, so live cloud provisioning was not executed.

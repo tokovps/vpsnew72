@@ -1,0 +1,19 @@
+FINAL RENDER DEPLOY VERIFICATION
+Date: 2026-07-18
+
+PASS - Default Render build command `npm install`
+       - postinstall preflight printed PASS
+       - 159 production packages installed
+       - ESLint/nodemon were omitted by .npmrc
+PASS - `npm run build`
+PASS - Production dependency audit: 0 vulnerabilities
+PASS - Node.js 20.5.0 compatibility preflight
+PASS - Render deployment smoke test
+       - server binds PORT before external bootstrap
+       - /health exposes fatal configuration errors with HTTP 503
+PASS - ESLint: 0 errors
+PASS - All-OS RDP tests: 7/7
+PASS - Windows RDP login-proof tests: 5/5
+PASS - Remaining RDP regression suite
+
+Important: live MongoDB, Telegram API, provider billing, ISO download, and real GUI login still require valid deployment credentials and a real staging order.

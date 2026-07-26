@@ -1,0 +1,20 @@
+VPSNEW63 AUTOMATIC QRIS -> PROVISIONING
+======================================
+Baseline: vpsnew63-main (1).zip
+
+PASS - all JavaScript syntax checks
+PASS - test:revision56
+PASS - test:revision59
+PASS - test:revision60
+PASS - test:revision61
+PASS - test:revision62
+PASS - test:revision63
+PASS - crypto-trc20 regression
+PASS - provision queue isolation
+PASS - selective loading policy
+PASS - source relative import audit
+PASS - JSON validation
+
+Manual Cek Status button is no longer rendered on new payment screens.
+Signed webhook is primary; automatic server-side reconciliation is fallback.
+Atomic MongoDB state transition prevents duplicate provisioning.

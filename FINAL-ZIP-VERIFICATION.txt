@@ -1,0 +1,15 @@
+FINAL ZIP VERIFICATION
+Date: 2026-07-18
+
+The packaged archive was extracted into an empty directory and validated from scratch.
+
+PASS  npm ci --include=dev --ignore-scripts --no-audit --no-fund
+PASS  npm run lint (0 errors, 0 warnings)
+PASS  npm run test:rdp-all-os
+PASS  node --check for every JavaScript file under src/ and tests/
+PASS  npm audit --omit=dev --audit-level=moderate (0 vulnerabilities)
+PASS  node_modules is not included in the distributable ZIP
+PASS  no runtime .env file is included; only .env.example placeholders
+
+Live paid-provider limitation:
+No DigitalOcean token/billing was supplied in this environment, so no paid droplet or GUI MSTSC/FreeRDP session was created. The code fails closed and only releases credentials after local credential proof and stable external RDP protocol handshakes.

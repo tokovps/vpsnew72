@@ -1,0 +1,22 @@
+Revision 68 verification
+========================
+
+PASSED
+- node syntax check for every modified JavaScript file
+- tests/revision62-autogopay-webhook.test.js
+- tests/revision63-payment-claim.test.js
+- tests/revision63-autopay-provision.test.js
+- tests/revision64-autogopay-1s-detection.test.js
+- tests/revision65-paid-provider-queue.test.js
+- tests/revision67-windows-server-client-parity.test.js
+- tests/revision68-queue-terms-live-rdp.test.js
+- local relative-import resolution check (no missing project files)
+
+NOT EXECUTED IN THIS WORKSPACE
+- live provisioning against real DigitalOcean/Linode credentials
+- a complete npm test suite requiring downloaded node_modules/provider access
+
+The new revision68 test covers the atomic 10-slot capacity, duplicate reservation,
+slot release/reuse, buyer-terms routes/gate, direct paid-to-queued webhook fields,
+all nine requested Windows timing profiles, adaptive progress telemetry, and the
+5-second moving progress renderer.

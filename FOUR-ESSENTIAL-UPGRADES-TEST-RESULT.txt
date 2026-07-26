@@ -1,0 +1,39 @@
+FOUR ESSENTIAL UPGRADES — FINAL TEST RESULT
+Baseline: vpsnew33-all-user-notifications-autodelete.zip
+Date: 2026-07-18
+
+FEATURE TESTS
+- Stable/Disabled OS filtering: PASS
+- Public receipt masking: PASS
+- Receipt secret-leak regression: PASS
+- Purchase preflight wiring: PASS
+- VPS/RDP provider validation fail-closed wiring: PASS
+- Durable lease wiring (VPS/RDP): PASS
+- Cleanup context secret exclusion: PASS
+- Boot + delayed + periodic recovery wiring: PASS
+
+REGRESSION TESTS
+- All test files: 32/32 PASS
+- Direct user notification + auto-delete: PASS
+- Direct notification blocked-user isolation: PASS
+- All-OS RDP: 9/9 PASS
+- Final RDP login proof: 6/6 PASS
+- Windows ISO speed/integrity: 4/4 PASS
+- Confhome finalizer ordering: PASS
+- RDP stage tracker: PASS
+- Windows installer regressions: PASS
+- Render native Web Service smoke test: PASS
+- ESLint: 0 errors, 0 warnings
+- JavaScript syntax checks: PASS
+- npm audit --omit=dev --audit-level=moderate: 0 vulnerabilities
+
+UNCHANGED CORE FILE GROUPS (byte comparison against uploaded baseline)
+- src/providers: IDENTICAL
+- src/payments: IDENTICAL
+- src/provision/rdp/windowsInstaller.js: IDENTICAL
+- src/provision/rdp/rdpConfig.js: IDENTICAL
+- src/provision/rdp/windowsFinalizeScript.js: IDENTICAL
+- src/provision/rdp/confhomeMirror: IDENTICAL
+
+LIMITATION
+No paid provider provisioning and no real MSTSC/FreeRDP login were performed because provider tokens/billing are unavailable in the test environment.

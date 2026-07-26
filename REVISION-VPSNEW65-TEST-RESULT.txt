@@ -1,0 +1,22 @@
+VPSNEW65 PAID PROVIDER-AWARE QUEUE — TEST RESULT
+================================================
+
+PASS - Syntax check seluruh 196 file JavaScript
+PASS - tests/revision65-paid-provider-queue.test.js
+       Simulasi 1 token: RDP berjalan, VPS menunggu, lalu VPS otomatis mulai
+       setelah token dilepas.
+PASS - tests/provision-queue-isolation-round15.test.js
+       Kompatibilitas scheduler VPS/RDP bersama.
+PASS - tests/stock-locked-separation.test.js
+       LOCKED tidak dianggap stock habis; active order mereservasi quota.
+PASS - tests/startup-recovery-no-autocreate.test.js
+       Order queued dipulihkan queue, bukan dianggap worker crash.
+PASS - tests/revision64-autogopay-1s-detection.test.js
+PASS - tests/revision63-autopay-provision.test.js
+PASS - tests/revision63-payment-claim.test.js
+PASS - tests/revision62-autogopay-webhook.test.js
+PASS - npm run test:revision65
+
+NOT RUN - Live end-to-end Telegram + MongoDB + provider cloud + pembayaran nyata.
+NOT RUN - ESLint, karena node_modules/eslint tidak terdapat pada ZIP sumber di
+          lingkungan pengujian. Seluruh file JavaScript tetap lolos node --check.

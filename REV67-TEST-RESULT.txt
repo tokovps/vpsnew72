@@ -1,0 +1,27 @@
+REVISION 67 — WINDOWS SERVER CLIENT-PARITY
+==========================================
+Scope:
+- Windows Server 2019
+- Windows Server 2022
+- Windows Server 2025
+
+Implemented:
+- Shared Windows 10/11 reinstall launcher and monitor path.
+- Server-only ETA changed from 45 minutes to maximum 25 minutes.
+- Server-only 45 -> 75 minute grace removed.
+- Exact WIM Desktop Experience resolver from revision 66 retained.
+- Other Windows editions, Linux RDP, VPS, payment, and queue logic unchanged.
+
+Verification:
+- 200 JavaScript files: syntax PASS
+- Revision 67 isolation/client-parity test: PASS
+- Revision 66 Server exact-WIM regression: PASS
+- Revision 66 installer telemetry: PASS
+- Bash launcher special-character regression: PASS
+- Windows installer bounded preflight tests: PASS (4/4)
+- confhome mirror/finalizer ordering tests: PASS (6/6)
+- RDP static/provider/UX regression test: PASS (6/6)
+
+Limitations:
+- A real Windows boot/install on the production provider cannot be executed in this sandbox.
+- npm install/lint could not be completed because dependency installation was unavailable here.

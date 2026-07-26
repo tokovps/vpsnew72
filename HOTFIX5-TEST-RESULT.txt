@@ -1,0 +1,26 @@
+HOTFIX 5 — ADMIN PANEL PASSWORD SOURCE
+
+Baseline: vpsnew28-final-rdp-auto-password-hotfix4.zip
+
+Changed runtime files:
+- src/handlers/orderHandler.js
+- src/utils/passwordGen.js
+
+Configuration behavior:
+- RDP_PASSWORD_LENGTH environment override removed.
+- Existing Admin Panel Credential Manager passwordLength is used.
+- Existing Admin Panel passwordExcludeAmbiguous toggle is used.
+- Windows RDP safety floor remains 12 characters; settings 12/16/24 are honored exactly.
+- VPS password behavior is unchanged.
+
+Validation:
+- npm install: PASS
+- ESLint: PASS (0 errors)
+- All-OS RDP tests: PASS (9/9)
+- Final login-proof tests: PASS (6/6)
+- Windows ISO speed/integrity tests: PASS (4/4)
+- Shell launcher regression: PASS
+- Render Web Service smoke test: PASS
+- Production dependency audit: PASS (0 vulnerabilities)
+- Manual password wizard absent: PASS
+- Admin Panel source-of-truth assertions: PASS

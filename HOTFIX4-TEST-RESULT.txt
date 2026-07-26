@@ -1,0 +1,18 @@
+HOTFIX 4 — AUTOMATIC RDP PASSWORD
+
+Baseline: vpsnew28-final-rdp-user-password-hotfix3.zip
+
+PASS  Automatic password wizard replacement
+PASS  Password generated once after OS/provider preflight
+PASS  Password length configurable via RDP_PASSWORD_LENGTH (16-32, default 18)
+PASS  500 generated passwords satisfy Windows policy
+PASS  No spaces, quotes, backticks, backslashes, $, %, ^, &, or *
+PASS  Same persisted password reused by Windows and Linux orchestrators
+PASS  No manual password callback/text handler remains
+PASS  All-OS RDP tests 9/9
+PASS  Final login-proof tests 6/6
+PASS  ISO integrity/speed tests 4/4
+PASS  Full RDP regression suite
+PASS  ESLint 0 errors
+PASS  Render Web Service smoke test
+PASS  Production dependency audit: 0 vulnerabilities

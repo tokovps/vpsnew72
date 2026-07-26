@@ -1,0 +1,30 @@
+RDP ALL-OS PRECHECK REVISION
+============================
+
+Implemented:
+- After RDP region selection, all configured Windows versions are checked before the OS menu.
+- Live DigitalOcean token health check.
+- Exact region + CPU/RAM/SSD size availability check.
+- Ubuntu staging image availability check.
+- Per-Windows installer mapping and ISO metadata resolution.
+- ISO URL header/range reachability probe without downloading the full image.
+- Only OS versions marked READY receive selectable buttons.
+- Failed OS versions remain visible with a compact failure category.
+- Manual "recheck all OS" action.
+- Five-minute report cache, ten-minute source cache, and in-flight request deduplication.
+- Expired reports are rejected before confirmation.
+- Existing final preflight before invoice remains active.
+- Indonesian and English runtime localization rules added.
+
+Validation performed:
+PASS - node --check for all JavaScript files in src/, scripts/, and tests/
+PASS - production relative import audit
+PASS - tests/rdp-os-availability-precheck.test.js
+PASS - tests/user-rdp-linux-removed.test.js
+PASS - tests/selective-loading-policy.test.js
+PASS - tests/rdp-user-password-flow.test.js
+PASS - Telegram photo-caption worst-case length check (under 1024 chars)
+
+Environment limitation:
+- npm dependency installation could not be executed in this sandbox.
+- Live DigitalOcean and live ISO-source checks require the deployment's real tokens/network and were validated through deterministic mocks plus static/runtime unit checks.

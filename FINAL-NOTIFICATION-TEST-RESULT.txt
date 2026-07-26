@@ -1,0 +1,18 @@
+VPSNEW33 ALL-USER NOTIFICATION + AUTO DELETE
+
+Baseline: vpsnew33-direct-user-notifications.zip
+
+PASS  Payment receipts broadcast to all non-blacklisted bot users
+PASS  Completed-order receipts broadcast to all non-blacklisted bot users
+PASS  Promo/catalog/stock notifications use all-user delivery
+PASS  Manual admin broadcasts use all-user delivery
+PASS  Maintenance notifications use all-user delivery
+PASS  Each mass-notification copy schedules Telegram deletion after 60 seconds
+PASS  One blocked user does not stop remaining deliveries
+PASS  Owner-only credentials/progress remain private and persistent
+PASS  Provision/provider directories byte-identical to baseline
+PASS  ESLint: 0 errors, 0 warnings
+PASS  Render Web Service preflight/smoke test
+PASS  All-OS RDP tests: 9/9
+PASS  Final RDP login-proof tests: 6/6
+PASS  npm audit --omit=dev: 0 vulnerabilities

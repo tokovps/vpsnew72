@@ -1,0 +1,54 @@
+FINAL VALIDATION — vpsnew28 RDP LOGIN FIX
+=========================================
+
+Baseline:
+  /mnt/data/vpsnew28-main.zip
+
+Commands and results:
+  npm run lint                                  PASS (0 errors)
+  npm run test:rdp-all-os                       PASS
+    All-OS RDP                                  9/9 PASS
+    Final Windows login proof                   6/6 PASS
+    ISO speed/integrity                         3/3 PASS
+    Confhome/finalizer ordering                 6/6 PASS
+    Stage tracker                               PASS
+    Reboot recovery rounds                      PASS
+    Windows mapping/checksum rounds             PASS
+  npm run test:deploy                           PASS
+    Render preflight                            PASS
+    Native Web Service smoke test               PASS
+  JavaScript parser checks                      PASS
+  npm audit --omit=dev --audit-level=moderate   PASS (0 vulnerabilities)
+  Full tests/*.test.js loop                     PASS
+    Optional DB-memory integration tests        SKIP by design in production install
+
+Key contracts verified:
+  - Exact Ubuntu 22.04 base image for Windows RDP.
+  - Exact user-selected DigitalOcean region and size; no silent RDP region hop.
+  - Provider capacity preflight before invoice.
+  - Live post-create CPU/RAM/disk/size validation.
+  - Finalizer runs after Windows networking scripts.
+  - Finalizer uses separate BAT/PS1 files and a SYSTEM scheduled task.
+  - Localized built-in Administrator discovered by SID *-500.
+  - Exact generated password verified using Windows LogonUser.
+  - RDP service/listener proof plus external X.224 handshake.
+  - Three consecutive stable readiness checks before credential delivery.
+  - Modified/community OS entries hidden until exact ISO and WIM image are configured.
+  - Bounded 1 MiB ISO signature probe; no duplicate full ISO pre-download.
+  - Dynamic 25-minute target ETA and reset on provider retry.
+  - Native Render Web Service; no Docker requirement.
+
+Live-test boundary:
+  No paid provider token/billing and no GUI RDP client were available in this
+  environment. Therefore a real droplet creation and MSTSC/FreeRDP login were
+  not executed here. Runtime delivery remains fail-closed until exact local
+  password proof and stable external RDP handshake have both succeeded.
+
+Clean ZIP verification:
+  Archive extracted with package.json/src at repository root        PASS
+  No node_modules, .env, Dockerfile, or .dockerignore               PASS
+  Fresh npm cache + npm install                                     PASS (162 packages, ~10s)
+  npm run build:render after clean install                          PASS
+  npm run test:deploy after clean install                           PASS
+  npm audit --omit=dev after clean install                          PASS (0 vulnerabilities)
+  Production top-level dependency count                             11

@@ -1,0 +1,20 @@
+REVISION 72 — PURCHASE TERMS ONCE PER ACTIVE BUY FLOW
+Date: 2026-07-25
+
+PASS — node --check src/utils/purchaseTerms.js
+PASS — node --check src/handlers/orderHandler.js
+PASS — node --check tests/revision72-terms-once-per-buy-flow.test.js
+PASS — node tests/revision72-terms-once-per-buy-flow.test.js
+PASS — node tests/revision68-queue-terms-live-rdp.test.js
+PASS — node tests/revision69-realtime-queue-estimate.test.js
+PASS — node tests/revision70-admin-rdp-management.test.js
+PASS — node tests/revision71-active-rdp-provisioning-only.test.js
+PASS — npm run test:revision72
+
+Verified behavior:
+- Terms appear on first BUY VPS/RDP entry.
+- After approval, package Back navigation returns directly to tier selection.
+- Approval survives purchase_terms_accepted and buy_flow states for the same category.
+- VPS approval cannot bypass RDP terms (and vice versa).
+- Home still clears the session, so a new checkout shows terms again.
+- Existing queue, realtime ETA, separated RDP admin, and active-only provisioning tests remain green.

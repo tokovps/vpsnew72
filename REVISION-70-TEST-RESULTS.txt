@@ -1,0 +1,36 @@
+REVISION 70 TEST RESULTS
+========================
+
+[PASS] Syntax check:
+- src/handlers/vpsManagementHandler.js
+- src/handlers/rdpManagementHandler.js
+- src/handlers/rdpProvisioningAdminHandler.js
+- src/Bot.js
+- src/services/providerIncidentService.js
+- src/health/vpsHealth.js
+
+[PASS] Revision 70 dedicated test:
+- VPS Management scoped to lifecycle=vps
+- RDP Management scoped to lifecycle=rdp
+- Separate RDP provisioning, queue, active, suspended, and warranty routes
+- Actual RDP progress/stage values are preserved
+- Actual ETA and elapsed-time behavior
+- Heartbeat alive/stale behavior
+- Overdue target is shown truthfully
+- Resource-aware incident and health labels
+
+Result:
+✅ Revision 70 separated VPS/RDP admin panels and realtime RDP monitor tests passed
+
+[PASS] Regression suite revision69:
+- Revision 69 realtime queue ETA and refresh
+- Revision 68 queue, terms, and live RDP progress
+- Revision 65 provider-aware paid queue
+- RDP OS availability precheck
+- RDP live precheck progress
+- Automatic QRIS provisioning
+- AutoGoPay one-second detection
+
+Known workspace limitation:
+- A best-effort persistence branch in revision65 logged that `mongoose` is not installed in this workspace. The suite continued and passed.
+- No live DigitalOcean/provider or production QRIS credentials were used.

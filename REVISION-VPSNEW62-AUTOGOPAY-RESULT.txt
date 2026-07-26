@@ -1,0 +1,22 @@
+REVISION VPSNEW62 — AUTOGOPAY WEBHOOK
+
+VALIDATION
+- PASS: syntax check seluruh file JavaScript (src, scripts, tests)
+- PASS: npm run test:revision56
+- PASS: npm run test:revision59
+- PASS: npm run test:revision60
+- PASS: npm run test:revision61
+- PASS: npm run test:revision62
+- PASS: source relative-import audit
+
+CATATAN LINGKUNGAN UJI
+- Deploy smoke yang membutuhkan instalasi seluruh dependency tidak dijalankan sampai selesai karena mirror npm lingkungan pengujian mengembalikan HTTP 503 untuk paket whatwg-url.
+- package.json dan package-lock.json tidak mengubah dependency runtime; hanya script test:revision62 yang ditambahkan.
+
+HASIL UTAMA
+- POST /webhook tersedia dan menerima callback AutoGoPay yang memiliki X-Signature valid.
+- Callback verifikasi/dummy valid mengembalikan HTTP 200, bukan 404.
+- Callback invalid tetap ditolak HTTP 401.
+- Registrasi callback memakai endpoint resmi POST /user/callback-url.
+- Callback canonical: https://DOMAIN/webhook
+- Redirect: https://DOMAIN/payment/success

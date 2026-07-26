@@ -1,0 +1,13 @@
+Render Web Service native Node.js verification
+==============================================
+Dockerfile absent: PASS
+.dockerignore absent: PASS
+render.yaml runtime node: PASS
+Production npm ci --omit=dev: PASS
+Render preflight: PASS
+Native Web Service smoke test: PASS
+Health endpoint binds before external services: PASS
+Production dependency audit: 0 vulnerabilities
+ESLint: PASS
+All-OS RDP tests: 7/7 PASS
+Windows/RDP regression suite: PASS

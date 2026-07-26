@@ -1,0 +1,17 @@
+REVISION VPSNEW61 AUTO-PIN BROADCAST
+
+Implemented:
+- manual broadcasts always auto-pin in every recipient private chat
+- previous broadcast pins are preserved
+- compact admin preview without pin toggle buttons
+- Send button renamed to "Kirim & Sematkan"
+- text/photo/video delivery keeps returned message_id for pinning
+- persistent broadcasts, background queue, rate-limit isolation retained
+- Broadcast schema defaults aligned with runtime policy
+
+Validation:
+- JavaScript syntax check
+- Revision 61 auto-pin test
+- Broadcast auto-pin regression
+- Broadcast translation workflow regression
+- Broadcast non-blocking queue regression

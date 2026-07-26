@@ -1,0 +1,21 @@
+REVISION 69 TEST RESULTS
+========================
+
+PASSED:
+- revision69-realtime-queue-estimate.test.js
+- revision68-queue-terms-live-rdp.test.js
+- revision65-paid-provider-queue.test.js
+- rdp-os-availability-precheck.test.js
+- rdp-live-precheck-progress.test.js
+- revision63-autopay-provision.test.js
+- revision64-autogopay-1s-detection.test.js
+- Node.js syntax checks for every changed JavaScript file
+
+LIMITATION OF THIS WORKSPACE:
+- Full Render preflight/postinstall was not executed successfully because this
+  workspace does not contain installed node_modules. The preflight stopped at
+  the missing package @aws-sdk/client-ec2.
+- Live provisioning against real DigitalOcean/provider tokens and a real QRIS
+  webhook was not executed because no production credentials were used.
+
+The targeted source-level and behavior tests listed above passed.

@@ -1,0 +1,25 @@
+FINAL ZIP VERIFICATION — vpsnew28-final-rdp-login-fix.zip
+=========================================================
+
+Archive layout:
+  package.json at ZIP root          PASS
+  src/ at ZIP root                  PASS
+  wrapper directory                 NONE
+  node_modules                      NONE
+  .env                              NONE
+  Dockerfile                        NONE
+  .dockerignore                     NONE
+
+Clean deployment simulation:
+  Fresh npm cache                   USED
+  npm install                       PASS (162 packages, approximately 10 seconds)
+  npm run build:render              PASS
+  npm run test:deploy               PASS
+  npm audit --omit=dev              PASS (0 vulnerabilities)
+  Runtime dependencies              11
+
+Render deployment type:
+  Native Node Web Service
+  Build: npm install
+  Start: npm start
+  Health: /health

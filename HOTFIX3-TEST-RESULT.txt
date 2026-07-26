@@ -1,0 +1,19 @@
+HOTFIX 3 — USER-CREATED RDP PASSWORD
+
+PASS  Password validation (strong/copy-safe Windows policy)
+PASS  User password input step after RDP OS selection
+PASS  Double-entry confirmation and mismatch rejection
+PASS  Exact password persisted to Order.generatedPassword
+PASS  Windows orchestrator cannot generate/fallback password
+PASS  Linux orchestrator cannot generate/fallback password
+PASS  Missing password fails closed before provisioning
+PASS  Windows Administrator unlock before exact LogonUser proof
+PASS  Windows local-account username format in delivery
+PASS  ESLint (0 errors)
+PASS  JavaScript syntax checks
+PASS  All-OS RDP suite (9/9)
+PASS  Final login-proof suite (6/6)
+PASS  ISO speed/integrity suite (4/4)
+PASS  All existing RDP regression tests
+PASS  Render native Web Service smoke test
+PASS  Production npm audit (0 vulnerabilities)

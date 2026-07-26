@@ -1,0 +1,20 @@
+VPSNEW28 TRANS PATCH CONTRACT HOTFIX
+
+Root-cause regression:
+- Reproduces later unrelated WIM network reference: PASS
+- Scoped network lookup before patch marker: PASS
+- Expected order network < marker <= PS1 <= BAT < GPO: PASS
+
+Validation:
+- ESLint: PASS
+- All-OS RDP tests: 9/9 PASS
+- Final login-proof tests: 6/6 PASS
+- Windows installer speed/integrity tests: 4/4 PASS
+- Confhome mirror patch tests: PASS
+- Full RDP regression suite: PASS
+- Render preflight and native Web Service smoke test: PASS
+- Production dependency audit: 0 vulnerabilities
+- JavaScript syntax check: PASS
+
+Important limitation:
+No paid cloud instance or GUI MSTSC login was performed in this local test environment. This hotfix specifically removes the false precheck failure shown by NET=8067 FINAL=3488 GPO=3492 while preserving the existing fail-closed login verification.
